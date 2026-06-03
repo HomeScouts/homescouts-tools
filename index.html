@@ -1,0 +1,420 @@
+<style>
+#hsc{font-family:'Barlow',sans-serif;background:#f2e8e3;color:#213d40;line-height:1.6;-webkit-font-smoothing:antialiased}
+#hsc *{box-sizing:border-box;margin:0;padding:0}
+#hsc .hero{background:#213d40;padding:2.5rem 1.5rem;text-align:center;position:relative;overflow:hidden}
+#hsc .hero::before{content:'';position:absolute;right:0;top:0;width:3px;height:100%;background:#cf543c;opacity:.4}
+#hsc .hero::after{content:'';position:absolute;right:20px;top:-60px;width:180px;height:180px;border:2px solid #cf543c;border-radius:50%;opacity:.12}
+#hsc .h-ey{font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#cf543c;margin-bottom:.75rem;display:block}
+#hsc .h-h1{font-size:clamp(1.75rem,5vw,2.75rem);font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:#f2e8e3;line-height:1.1;margin-bottom:.35rem}
+#hsc .h-sub{font-style:italic;font-size:1.05rem;color:rgba(242,232,227,.5);margin-bottom:1rem}
+#hsc .h-desc{font-size:13px;font-weight:300;color:rgba(242,232,227,.6);max-width:420px;margin:0 auto;line-height:1.75}
+#hsc .wr{max-width:680px;margin:0 auto;padding:2rem 1.25rem}
+#hsc .card{background:#fdfcfa;border:.5px solid rgba(33,61,64,.11);border-radius:5px;overflow:hidden}
+#hsc .c-head{padding:1rem 1.35rem;border-bottom:.5px solid rgba(33,61,64,.06);display:flex;align-items:center;gap:11px;background:#efede5}
+#hsc .c-num{width:36px;height:36px;background:#cf543c;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;letter-spacing:.1em;color:#f2e8e3;flex-shrink:0}
+#hsc .c-ht{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#213d40}
+#hsc .c-hs{font-size:11px;font-weight:300;color:#4a5c5e;margin-top:1px}
+#hsc .c-body{padding:1.5rem}
+/* foundations nav */
+#hsc .fnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem}
+#hsc .fnav-pip{width:28px;height:4px;border-radius:4px;background:#e4d6ce;transition:background .3s}
+#hsc .fnav-pip.done{background:#a8a382}
+#hsc .fnav-pip.active{background:#cf543c}
+/* progress */
+#hsc .prog{height:2px;background:#e4d6ce;border-radius:2px;margin-bottom:1.35rem}
+#hsc .prog-b{height:2px;background:#cf543c;border-radius:2px;transition:width .4s}
+#hsc .q-st{font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#8a9c9e;margin-bottom:.4rem}
+#hsc .q-fn{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#cf543c;background:#f8eeeb;padding:3px 11px;border-radius:20px;margin-bottom:.9rem}
+#hsc .q-num{background:#cf543c;color:#f2e8e3;border-radius:50%;width:16px;height:16px;font-size:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#hsc .q-tx{font-size:1rem;font-weight:300;color:#213d40;line-height:1.6;margin-bottom:1.25rem}
+#hsc .opts{display:flex;flex-direction:column;gap:6px;margin-bottom:1.35rem}
+#hsc .opt{padding:11px 13px;border:.5px solid rgba(33,61,64,.11);border-radius:3px;cursor:pointer;font-family:'Barlow',sans-serif;font-size:13px;font-weight:300;color:#1a2e30;background:#fdfcfa;text-align:left;line-height:1.5;transition:.15s;display:flex;align-items:flex-start;gap:10px}
+#hsc .opt:hover{border-color:#cf543c;background:#f8eeeb}
+#hsc .opt.on{border-color:#cf543c;background:#f8eeeb;color:#213d40}
+#hsc .opt-dot{width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(33,61,64,.2);flex-shrink:0;margin-top:1px;transition:.15s;display:flex;align-items:center;justify-content:center}
+#hsc .opt.on .opt-dot{background:#cf543c;border-color:#cf543c}
+#hsc .opt.on .opt-dot::after{content:'';width:5px;height:5px;background:white;border-radius:50%}
+#hsc .br{display:flex;gap:7px;align-items:center;justify-content:space-between}
+#hsc .bp{font-family:'Barlow',sans-serif;font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:10px 22px;border-radius:3px;border:none;cursor:pointer;transition:.2s}
+#hsc .bpp{background:#213d40;color:#f2e8e3}
+#hsc .bpp:hover{background:#162a2c}
+#hsc .bpp:disabled{opacity:.3;cursor:not-allowed}
+#hsc .bpg{background:transparent;color:#4a5c5e;border:.5px solid rgba(33,61,64,.2)}
+/* results */
+#hsc .r-hero{background:#213d40;border-radius:4px;padding:1.5rem;margin-bottom:1.25rem;position:relative;overflow:hidden}
+#hsc .r-hero::after{content:'';position:absolute;right:-20px;top:-20px;width:120px;height:120px;border:2px solid #cf543c;border-radius:50%;opacity:.15}
+#hsc .r-top{display:flex;gap:1.1rem;align-items:flex-start;margin-bottom:1rem}
+#hsc .r-score-wrap{}
+#hsc .r-num{font-size:3.5rem;font-weight:400;color:#cf543c;line-height:1}
+#hsc .r-of{font-size:11px;font-weight:300;color:rgba(242,232,227,.4);margin-top:2px}
+#hsc .r-hl{font-size:.95rem;font-weight:400;color:#f2e8e3;line-height:1.45;margin-bottom:.35rem}
+#hsc .r-bd{font-size:12px;font-weight:300;color:rgba(242,232,227,.58);line-height:1.65}
+#hsc .r-bars{display:flex;flex-direction:column;gap:4px}
+#hsc .r-bar-row{display:flex;align-items:center;gap:10px}
+#hsc .r-bar-label{font-size:11px;font-weight:300;color:rgba(242,232,227,.55);width:130px;flex-shrink:0}
+#hsc .r-bar-track{flex:1;height:6px;background:rgba(242,232,227,.1);border-radius:3px;overflow:hidden}
+#hsc .r-bar-fill{height:6px;border-radius:3px;transition:width .8s ease}
+#hsc .r-bar-fill.cf{background:#a8a382}
+#hsc .r-bar-fill.gp{background:#cf543c}
+#hsc .r-bar-pct{font-size:10px;font-weight:500;color:rgba(242,232,227,.45);width:30px;text-align:right;flex-shrink:0}
+/* foundation cards */
+#hsc .fl{display:flex;flex-direction:column;gap:5px;margin-bottom:1.35rem}
+#hsc .fr{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border:.5px solid rgba(33,61,64,.11);border-radius:3px;background:#fdfcfa;transition:.2s}
+#hsc .fd{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+#hsc .fr.cf .fd{background:#a8a382}
+#hsc .fr.gp .fd{background:#cf543c}
+#hsc .fn{font-size:12px;font-weight:500;color:#213d40;flex:1}
+#hsc .fno{font-size:11px;font-weight:300;color:#4a5c5e;margin-top:2px;line-height:1.4}
+#hsc .fb{font-size:9px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:2px 9px;border-radius:20px;flex-shrink:0;margin-top:2px}
+#hsc .fr.cf .fb{background:#efede5;color:#4a5c5e}
+#hsc .fr.gp .fb{background:#f8eeeb;color:#cf543c}
+/* lead form */
+#hsc .lf-wrap{background:#213d40;border-radius:4px;padding:1.35rem;margin-bottom:1rem}
+#hsc .lf-title{font-size:14px;font-weight:500;color:#f2e8e3;margin-bottom:.25rem}
+#hsc .lf-sub{font-size:12px;font-weight:300;color:rgba(242,232,227,.55);margin-bottom:1.1rem;line-height:1.6}
+#hsc .lf-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+#hsc .lf-field{display:flex;flex-direction:column;gap:5px}
+#hsc .lf-field.full{grid-column:1/-1}
+#hsc .lf-label{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,232,227,.45)}
+#hsc .lf-input{padding:9px 11px;font-family:'Barlow',sans-serif;font-size:13px;font-weight:300;color:#213d40;background:#f2e8e3;border:.5px solid rgba(242,232,227,.2);border-radius:3px;outline:none;transition:.15s;width:100%}
+#hsc .lf-input:focus{border-color:#cf543c;background:white}
+#hsc .lf-input::placeholder{color:#8a9c9e}
+#hsc .lf-select{padding:9px 11px;font-family:'Barlow',sans-serif;font-size:13px;font-weight:300;color:#213d40;background:#f2e8e3;border:.5px solid rgba(242,232,227,.2);border-radius:3px;outline:none;width:100%;-webkit-appearance:none}
+#hsc .lf-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#hsc .lf-btn{font-family:'Barlow',sans-serif;font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:10px 22px;background:#cf543c;color:#f2e8e3;border:none;border-radius:3px;cursor:pointer;transition:.2s;white-space:nowrap}
+#hsc .lf-btn:hover{background:#e07060}
+#hsc .lf-skip{font-size:11px;font-weight:300;color:rgba(242,232,227,.4);cursor:pointer;background:none;border:none;text-decoration:underline;text-underline-offset:2px}
+#hsc .lf-thanks{display:none;background:rgba(168,163,130,.15);border-radius:3px;padding:.85rem 1rem;font-size:13px;font-weight:300;color:#f2e8e3;line-height:1.6;border-left:2px solid #a8a382}
+#hsc .lf-error{font-size:11px;color:#f8eeeb;margin-top:4px;display:none}
+/* calendly strip */
+#hsc .cal-strip{background:#cf543c;border-radius:4px;padding:1.1rem 1.35rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+#hsc .cal-t{font-size:13px;font-weight:500;color:#f2e8e3;margin-bottom:2px}
+#hsc .cal-d{font-size:12px;font-weight:300;color:rgba(242,232,227,.72)}
+#hsc .cal-a{display:inline-block;font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:9px 18px;background:#f2e8e3;color:#cf543c;border-radius:3px;text-decoration:none;white-space:nowrap;transition:.2s;flex-shrink:0}
+#hsc .cal-a:hover{background:white}
+#hsc .or-div{display:flex;align-items:center;gap:10px;margin:1rem 0;font-size:11px;font-weight:300;color:#8a9c9e}
+#hsc .or-div::before,#hsc .or-div::after{content:'';flex:1;height:.5px;background:rgba(33,61,64,.15)}
+#hsc .tm{font-size:10px;font-weight:300;color:rgba(33,61,64,.28);margin-top:.75rem;text-align:center}
+@media(max-width:500px){#hsc .lf-fields{grid-template-columns:1fr}#hsc .r-top{flex-direction:column;gap:.6rem}#hsc .r-bar-label{width:100px}#hsc .cal-strip{flex-direction:column}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<div id="hsc">
+
+<!-- HERO -->
+<div class="hero">
+  <span class="h-ey">Home Scouts · Buy Like a Local™</span>
+  <div class="h-h1">Buyer Readiness Check</div>
+  <div class="h-sub">How ready are you to buy interstate?</div>
+  <p class="h-desc">10 questions. 5 foundations. Find out exactly where you stand — and where buyers typically come unstuck — before you spend a dollar.</p>
+</div>
+
+<div class="wr">
+<div class="card">
+  <div class="c-head">
+    <div class="c-num">BL</div>
+    <div>
+      <div class="c-ht">Buy Like a Local™ Readiness Score</div>
+      <div class="c-hs">10 questions · 5 foundations · ~3 minutes</div>
+    </div>
+  </div>
+  <div class="c-body">
+
+    <!-- QUIZ -->
+    <div id="hsc-q">
+      <div class="fnav" id="hsc-fnav"></div>
+      <div class="prog"><div class="prog-b" id="hsc-pb" style="width:0%"></div></div>
+      <div class="q-st" id="hsc-qs">Question 1 of 10</div>
+      <div class="q-fn" id="hsc-qf"><span class="q-num" id="hsc-qfn">1</span><span id="hsc-qft">Location Knowledge</span></div>
+      <p class="q-tx" id="hsc-qt"></p>
+      <div class="opts" id="hsc-qo"></div>
+      <div class="br">
+        <button class="bp bpg" id="hsc-qb" onclick="hscBack()" style="display:none">← Back</button>
+        <button class="bp bpp" id="hsc-qn" onclick="hscNext()" disabled>Continue →</button>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="hsc-r" style="display:none">
+
+      <!-- Score hero -->
+      <div class="r-hero">
+        <div class="r-top">
+          <div class="r-score-wrap">
+            <div class="r-num" id="hsc-rnum"></div>
+            <div class="r-of">of 5 foundations</div>
+          </div>
+          <div style="flex:1">
+            <p class="r-hl" id="hsc-rhl"></p>
+            <p class="r-bd" id="hsc-rbd"></p>
+          </div>
+        </div>
+        <!-- Visual score bars per foundation -->
+        <div class="r-bars" id="hsc-rbars"></div>
+      </div>
+
+      <!-- Foundation breakdown -->
+      <div class="fl" id="hsc-rf"></div>
+
+      <!-- LEAD CAPTURE FORM -->
+      <div class="lf-wrap" id="hsc-lf">
+        <div class="lf-title" id="hsc-lft">Get your full readiness report</div>
+        <p class="lf-sub" id="hsc-lfs">Enter your details and we'll send you a personalised breakdown of your results plus our free guide <em>5 Mistakes Interstate Buyers Make</em>.</p>
+        <div class="lf-fields">
+          <div class="lf-field">
+            <label class="lf-label">First name</label>
+            <input class="lf-input" type="text" id="hsc-fname" placeholder="Bronwen">
+          </div>
+          <div class="lf-field">
+            <label class="lf-label">Last name</label>
+            <input class="lf-input" type="text" id="hsc-lname" placeholder="Stacey">
+          </div>
+          <div class="lf-field full">
+            <label class="lf-label">Email address</label>
+            <input class="lf-input" type="email" id="hsc-email" placeholder="you@email.com">
+            <span class="lf-error" id="hsc-eerr">Please enter a valid email address</span>
+          </div>
+          <div class="lf-field">
+            <label class="lf-label">Phone (optional)</label>
+            <input class="lf-input" type="tel" id="hsc-phone" placeholder="0400 000 000">
+          </div>
+          <div class="lf-field">
+            <label class="lf-label">Looking to buy</label>
+            <select class="lf-select" id="hsc-timeline">
+              <option value="">Select timeframe...</option>
+              <option value="0-3">Within 3 months</option>
+              <option value="3-6">3–6 months</option>
+              <option value="6-12">6–12 months</option>
+              <option value="12+">12+ months</option>
+              <option value="exploring">Just exploring</option>
+            </select>
+          </div>
+        </div>
+        <div class="lf-row">
+          <button class="lf-btn" onclick="hscSubmit()">Send me my report →</button>
+          <button class="lf-skip" onclick="hscSkip()">Skip for now</button>
+        </div>
+        <div class="lf-thanks" id="hsc-thanks">
+          ✓ &nbsp;Thanks! We'll be in touch shortly with your personalised report. In the meantime, book a free strategy call below.
+        </div>
+      </div>
+
+      <div class="or-div">or</div>
+
+      <!-- CALENDLY CTA -->
+      <div class="cal-strip">
+        <div>
+          <p class="cal-t" id="hsc-calt">Book a free strategy call</p>
+          <p class="cal-d" id="hsc-cald">Talk through your results with Bron — 20 minutes, no obligation.</p>
+        </div>
+        <a href="https://calendly.com/bronstacey" target="_blank" rel="noopener" class="cal-a">Book now →</a>
+      </div>
+
+      <p class="tm">Buy Like a Local™ is a Home Scouts framework · Real Estate Licence No: 4252044</p>
+
+    </div><!-- /results -->
+
+  </div>
+</div>
+</div>
+</div>
+
+<script>
+(function(){
+var FNDS=['Location Knowledge','Property Selection','Due Diligence','Market Understanding','Team & Support Network'];
+var QS=[
+  {f:0,q:"How well do you know the specific suburbs you're targeting on the Sunshine Coast or Brisbane?",
+   o:["I've researched thoroughly and visited multiple times","I've done some online research and visited once or twice","I've researched online but haven't visited in person","I'm mainly going on recommendations from others"],s:[2,1,0,0]},
+  {f:0,q:"Do you understand the difference between a 'lifestyle suburb' and a 'growth suburb' in your target market?",
+   o:["Yes — I could explain this and name specific examples of each","Somewhat — I have a general sense but not the specifics","Not really — I'd need guidance to understand the difference","No — this isn't something I've looked into"],s:[2,1,0,0]},
+  {f:1,q:"When evaluating a listing, what's your process for filtering out poor-value options?",
+   o:["I have a clear checklist of must-haves and deal-breakers I apply consistently","I have some criteria but it's not fully systematic","I go with gut feel and what looks appealing in photos","I'm still figuring out what I'm looking for"],s:[2,1,0,0]},
+  {f:1,q:"How confident are you in judging whether a property is fairly priced for its market?",
+   o:["Very confident — I regularly analyse comparable sales data","Somewhat confident — I check a few comparables but not deeply","Not very confident — I'd mainly rely on the agent's guidance","Not at all — I wouldn't know where to start"],s:[2,1,0,0]},
+  {f:2,q:"Have you arranged a building and pest inspection on a property you couldn't physically attend?",
+   o:["Yes — I know exactly how to manage this remotely","Not yet but I know who I'd use and how it works","I'd have to figure this out when the time came","I haven't thought about this yet"],s:[2,1,0,0]},
+  {f:2,q:"Do you have a conveyancer or solicitor in Queensland ready to review contracts?",
+   o:["Yes — they're engaged and familiar with Queensland property law","I have someone in mind but haven't confirmed them yet","I'd use whoever the selling agent recommends","No — I haven't sorted this yet"],s:[2,1,0,0]},
+  {f:3,q:"How familiar are you with current supply and demand dynamics in your target area?",
+   o:["Very — I track days on market, clearance rates, and stock levels regularly","Moderate — I follow the market but not at a deep level","Limited — I check prices occasionally but not broader trends","Minimal — I'm relying on general news and word of mouth"],s:[2,1,0,0]},
+  {f:3,q:"Are you aware of major infrastructure projects or zoning changes planned near your target suburbs?",
+   o:["Yes — I've researched council plans and know what's in the pipeline","I know a little but haven't dug into the details","Not really — this isn't something I've looked into","No awareness of this at all"],s:[2,1,0,0]},
+  {f:4,q:"Do you have a local buyers agent, mortgage broker, and property manager (if investing) already selected?",
+   o:["Yes — all confirmed and Queensland-based","One or two sorted but not all three","I have contacts but nothing confirmed","None of these are in place yet"],s:[2,1,0,0]},
+  {f:4,q:"How would you handle a fast-moving negotiation if you're interstate and can't attend in person?",
+   o:["Clear plan — trusted local representative, pre-approval ready, firm limits set","I'd manage remotely by phone and email but it would be stressful","I'd probably miss out or feel pressured into a rushed decision","I haven't thought through how this would work"],s:[2,1,0,0]}
+];
+
+var cur=0, ans=new Array(QS.length).fill(-1);
+
+// Build foundation nav pips
+function buildNav(){
+  var nav=document.getElementById('hsc-fnav'); nav.innerHTML='';
+  for(var i=0;i<5;i++){
+    var d=document.createElement('div'); d.className='fnav-pip'; d.id='hsc-pip-'+i;
+    d.title=FNDS[i]; nav.appendChild(d);
+  }
+}
+
+function updNav(){
+  for(var i=0;i<5;i++){
+    var pip=document.getElementById('hsc-pip-'+i);
+    var fndQ=QS.filter(function(q){return q.f===i;});
+    var allAns=fndQ.every(function(q){return ans[QS.indexOf(q)]>=0;});
+    var curFnd=QS[cur].f;
+    pip.className='fnav-pip'+(allAns?' done':i===curFnd?' active':'');
+  }
+}
+
+function renderQ(){
+  var q=QS[cur];
+  document.getElementById('hsc-pb').style.width=((cur/QS.length)*100)+'%';
+  document.getElementById('hsc-qs').textContent='Question '+(cur+1)+' of '+QS.length;
+  document.getElementById('hsc-qfn').textContent=(q.f+1);
+  document.getElementById('hsc-qft').textContent=FNDS[q.f];
+  document.getElementById('hsc-qt').textContent=q.q;
+  var c=document.getElementById('hsc-qo'); c.innerHTML='';
+  q.o.forEach(function(o,i){
+    var b=document.createElement('button');
+    b.className='opt'+(ans[cur]===i?' on':'');
+    b.innerHTML='<span class="opt-dot"></span><span>'+o+'</span>';
+    b.onclick=function(){pick(i);};
+    c.appendChild(b);
+  });
+  document.getElementById('hsc-qb').style.display=cur>0?'':'none';
+  var nx=document.getElementById('hsc-qn');
+  nx.disabled=ans[cur]===-1;
+  nx.textContent=cur===QS.length-1?'See my results →':'Continue →';
+  updNav();
+}
+
+function pick(i){
+  ans[cur]=i;
+  document.querySelectorAll('#hsc-qo .opt').forEach(function(b,j){b.classList.toggle('on',j===i);});
+  document.getElementById('hsc-qn').disabled=false;
+}
+
+window.hscNext=function(){if(cur<QS.length-1){cur++;renderQ();}else{showR();}};
+window.hscBack=function(){if(cur>0){cur--;renderQ();}};
+
+function showR(){
+  var fs=[0,0,0,0,0],fm=[0,0,0,0,0];
+  QS.forEach(function(q,i){fm[q.f]+=2;if(ans[i]>=0)fs[q.f]+=q.s[ans[i]];});
+  var conf=fs.map(function(s,i){return s>=fm[i]*0.75;}),cnt=conf.filter(Boolean).length;
+  var pcts=fs.map(function(s,i){return Math.round((s/fm[i])*100);});
+
+  document.getElementById('hsc-q').style.display='none';
+  document.getElementById('hsc-r').style.display='';
+  document.getElementById('hsc-pb').style.width='100%';
+  document.getElementById('hsc-rnum').textContent=cnt;
+
+  var hls=[
+    'You have significant gaps across all five foundations.',
+    'You\'re confident in 1 of the 5 Buy Like a Local™ foundations.',
+    'You\'re confident in 2 of the 5 Buy Like a Local™ foundations.',
+    'You\'re confident in 3 of the 5 Buy Like a Local™ foundations.',
+    'You\'re confident in 4 of the 5 Buy Like a Local™ foundations.',
+    'You\'re strong across all five Buy Like a Local™ foundations.'
+  ];
+  var bds=[
+    'The best move right now is a conversation before you take another step. We can map out exactly what you need.',
+    'These gaps represent real financial risk. Most buyers here benefit significantly from having a local expert in their corner.',
+    'Buying interstate without addressing these gaps leaves you exposed to overpaying and missing hidden risks. Let\'s talk.',
+    'This is the most common profile for interstate buyers — knowledgeable but with real blind spots that are fixable with the right team.',
+    'One gap can be the difference between a smooth purchase and a costly mistake. Let\'s close it together.',
+    'Even the most prepared buyers benefit from local eyes on the ground. Markets move fast — local knowledge is the final edge.'
+  ];
+  document.getElementById('hsc-rhl').textContent=hls[cnt];
+  document.getElementById('hsc-rbd').textContent=bds[cnt];
+
+  // Score bars
+  var bars=document.getElementById('hsc-rbars'); bars.innerHTML='';
+  FNDS.forEach(function(f,i){
+    var d=document.createElement('div'); d.className='r-bar-row';
+    d.innerHTML='<div class="r-bar-label">'+f+'</div><div class="r-bar-track"><div class="r-bar-fill '+(conf[i]?'cf':'gp')+'" style="width:0%" data-w="'+pcts[i]+'%"></div></div><div class="r-bar-pct">'+pcts[i]+'%</div>';
+    bars.appendChild(d);
+  });
+  // Animate bars after paint
+  setTimeout(function(){
+    document.querySelectorAll('.r-bar-fill').forEach(function(b){b.style.width=b.dataset.w;});
+  },100);
+
+  // Foundation cards
+  var list=document.getElementById('hsc-rf'); list.innerHTML='';
+  FNDS.forEach(function(f,i){
+    var isC=conf[i];
+    var notes={
+      conf:['Your local knowledge is solid — you know where you want to be and why.','Your selection process is structured and systematic.','Your due diligence process is thorough — you know what to look for.','You have a strong read on this market and can assess value confidently.','Your support network is in place — you\'re not doing this alone.'],
+      gap:['Without deeper local knowledge, buyers often end up in the wrong suburb or overpay significantly.','Without a clear selection framework, it\'s easy to be swayed by presentation over value.','This is where hidden costs and serious surprises most commonly emerge for interstate buyers.','Without market intelligence, it\'s nearly impossible to know if you\'re getting a fair deal.','Without a local team, fast-moving markets will consistently leave you behind.']
+    };
+    var d=document.createElement('div'); d.className='fr '+(isC?'cf':'gp');
+    d.innerHTML='<div class="fd"></div><div style="flex:1"><div class="fn">'+f+'</div><div class="fno">'+(isC?notes.conf[i]:notes.gap[i])+'</div></div><span class="fb">'+(isC?'Confident':'Gap to address')+'</span>';
+    list.appendChild(d);
+  });
+
+  // Customise form headline based on score
+  var formHls=[
+    'Let\'s map out your path forward',
+    'Let\'s build your buying foundation',
+    'Let\'s close your gaps before you buy',
+    'Let\'s close your gaps before you buy',
+    'One gap to close — let\'s do it together',
+    'Ready to buy with local backup?'
+  ];
+  var formSubs=[
+    'Leave your details and we\'ll send a personalised action plan to get you ready.',
+    'Leave your details and we\'ll send a personalised action plan — plus our free guide.',
+    'Leave your details and we\'ll send your full readiness report and our free guide.',
+    'Leave your details and we\'ll send your full readiness report and our free guide.',
+    'Leave your details and we\'ll send your results plus tips on closing that final gap.',
+    'Leave your details and we\'ll send your results plus what to look for in a local buyers agent.'
+  ];
+  document.getElementById('hsc-lft').textContent=formHls[cnt];
+  document.getElementById('hsc-lfs').textContent=formSubs[cnt];
+
+  // Customise Calendly strip
+  var calTs=['Let\'s talk before you go any further.','Let\'s protect your investment.','Don\'t buy blind — let\'s talk.','Let\'s close your gaps before you buy.','One gap can cost you thousands.','Ready to buy with local backup?'];
+  var calDs=['Book a free 20-minute call with Bron before your next step.','A free strategy call could save you tens of thousands.','A free strategy call with Home Scouts could change everything.','Book a free strategy call — it could be the most valuable 20 minutes you spend.','Let\'s close it together — book a free strategy call.','Even confident buyers benefit from local eyes on the ground.'];
+  document.getElementById('hsc-calt').textContent=calTs[cnt];
+  document.getElementById('hsc-cald').textContent=calDs[cnt];
+}
+
+window.hscSubmit=function(){
+  var email=document.getElementById('hsc-email').value.trim();
+  var err=document.getElementById('hsc-eerr');
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    err.style.display='block'; return;
+  }
+  err.style.display='none';
+  var fname=document.getElementById('hsc-fname').value.trim();
+  var lname=document.getElementById('hsc-lname').value.trim();
+  var phone=document.getElementById('hsc-phone').value.trim();
+  var timeline=document.getElementById('hsc-timeline').value;
+  // Build score summary for the mailto
+  var score=document.getElementById('hsc-rnum').textContent;
+  // Hide form fields, show thanks
+  document.querySelector('#hsc-lf .lf-fields').style.display='none';
+  document.querySelector('#hsc-lf .lf-row').style.display='none';
+  document.getElementById('hsc-thanks').style.display='block';
+  // Open mailto as fallback (replace with your CRM/webhook endpoint)
+  var subject=encodeURIComponent('Buy Like a Local Readiness Check — '+fname+' '+lname+' (Score: '+score+'/5)');
+  var body=encodeURIComponent(
+    'New readiness check submission\n\n'+
+    'Name: '+fname+' '+lname+'\n'+
+    'Email: '+email+'\n'+
+    'Phone: '+(phone||'Not provided')+'\n'+
+    'Timeline: '+(timeline||'Not provided')+'\n'+
+    'Readiness score: '+score+' of 5 foundations\n\n'+
+    'Submitted via the Buy Like a Local™ Readiness Check tool.'
+  );
+  window.location.href='mailto:hello@homescouts.com.au?subject='+subject+'&body='+body;
+};
+
+window.hscSkip=function(){
+  document.getElementById('hsc-lf').style.display='none';
+  document.getElementById('hsc-r').querySelector('.or-div').style.display='none';
+};
+
+buildNav(); renderQ();
+})();
+</script>
